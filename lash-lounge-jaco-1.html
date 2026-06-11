@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lash Lounge Jacó — Premium Eyelash Extensions in Costa Rica</title>
+  <meta name="description" content="Jacó's first dedicated lash studio. Premium eyelash extensions, lash lifts & bridal lashes by Zacharias. Book via WhatsApp." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ========================================
+       CSS VARIABLES
+    ======================================== */
+    :root {
+      --gold:       #C4956A;
+      --gold-light: #E8D5C4;
+      --gold-dark:  #9E7050;
+      --black:      #0C0A09;
+      --dark:       #131110;
+      --dark2:      #1A1714;
+      --dark3:      #221E1A;
+      --mid:        #2E2926;
+      --muted:      #8A7E76;
+      --light:      #F5EFE8;
+      --white:      #FFFFFF;
+
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body:    'Jost', sans-serif;
+
+      --radius: 2px;
+      --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    /* ========================================
+       RESET & BASE
+    ======================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background-color: var(--black);
+      color: var(--light);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+      cursor: default;
+    }
+
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+    /* ========================================
+       UTILITY
+    ======================================== */
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 48px;
+    }
+
+    .gold { color: var(--gold); }
+
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      padding: 16px 36px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      background: transparent;
+      cursor: pointer;
+      transition: background var(--transition), color var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+      z-index: 0;
+    }
+
+    .btn:hover::before { transform: scaleX(1); }
+    .btn:hover { color: var(--black); }
+    .btn span { position: relative; z-index: 1; }
+
+    .btn-solid {
+      background: var(--gold);
+      color: var(--black);
+    }
+    .btn-solid::before { background: var(--gold-dark); }
+    .btn-solid:hover { color: var(--black); }
+
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: var(--gold);
+      margin: 20px 0;
+    }
+
+    .divider-center { margin: 20px auto; }
+
+    /* ========================================
+       PAGE LOAD ANIMATION
+    ======================================== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(28px);
+      animation: fadeUp 0.9s var(--transition) forwards;
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .delay-1 { animation-delay: 0.15s; }
+    .delay-2 { animation-delay: 0.30s; }
+    .delay-3 { animation-delay: 0.45s; }
+    .delay-4 { animation-delay: 0.60s; }
+    .delay-5 { animation-delay: 0.75s; }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ========================================
+       NAVIGATION
+    ======================================== */
+    #navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 28px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background var(--transition), padding var(--transition), backdrop-filter var(--transition);
+    }
+
+    #navbar.scrolled {
+      background: rgba(12, 10, 9, 0.92);
+      backdrop-filter: blur(12px);
+      padding: 18px 48px;
+      border-bottom: 1px solid rgba(196, 149, 106, 0.12);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      color: var(--white);
+    }
+
+    .nav-logo span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 44px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(245, 239, 232, 0.7);
+      transition: color var(--transition);
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      transition: width var(--transition);
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-book {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 12px 28px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .nav-book:hover { background: var(--gold); color: var(--black); }
+
+    /* Mobile hamburger */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--gold);
+      transition: transform 0.3s, opacity 0.3s;
+    }
+
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+    /* Mobile nav */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--black);
+      z-index: 99;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .mobile-nav.open { display: flex; opacity: 1; }
+
+    .mobile-nav a {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 300;
+      color: var(--light);
+      letter-spacing: 0.08em;
+      transition: color 0.3s;
+    }
+
+    .mobile-nav a:hover { color: var(--gold); }
+
+    /* ========================================
+       HERO SECTION
+    ======================================== */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      display: flex;
+      align-items: flex-end;
+      padding-bottom: 100px;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(12,10,9,0.3) 0%, rgba(12,10,9,0.1) 40%, rgba(12,10,9,0.78) 100%),
+        linear-gradient(135deg, #1a120a 0%, #2d1b0e 35%, #1a0f08 70%, #0d0a09 100%);
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .hero-line {
+      position: absolute;
+      left: 48px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 1px;
+      height: 140px;
+      background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+      opacity: 0.6;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+    }
+
+    .hero-tagline {
+      font-size: 10px;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .hero-tagline::before {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(56px, 8vw, 110px);
+      font-weight: 300;
+      line-height: 0.92;
+      letter-spacing: -0.01em;
+      color: var(--white);
+      margin-bottom: 36px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero-desc {
+      font-size: 14px;
+      font-weight: 300;
+      color: rgba(245, 239, 232, 0.7);
+      max-width: 440px;
+      line-height: 1.8;
+      margin-bottom: 48px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 40px;
+      right: 48px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(245, 239, 232, 0.4);
+      z-index: 2;
+    }
+
+    .scroll-indicator::after {
+      content: '';
+      display: block;
+      width: 1px;
+      height: 56px;
+      background: linear-gradient(to bottom, rgba(196, 149, 106, 0.5), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+
+    /* ========================================
+       ABOUT SECTION
+    ======================================== */
+    #about {
+      background: var(--dark);
+      padding: 120px 0;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+      height: 560px;
+    }
+
+    .about-img-main {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 75%;
+      height: 85%;
+      background: linear-gradient(145deg, #1e1208, #2e1c0d);
+    }
+
+    .about-img-accent {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 55%;
+      height: 55%;
+      background: var(--dark2);
+      border: 1px solid rgba(196, 149, 106, 0.15);
+      background: linear-gradient(145deg, #14100d, #1e1714);
+    }
+
+    .about-year-badge {
+      position: absolute;
+      bottom: 28%;
+      left: 68%;
+      transform: translate(-50%, 50%);
+      background: var(--gold);
+      color: var(--black);
+      width: 90px;
+      height: 90px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      z-index: 3;
+    }
+
+    .about-year-badge .year-number {
+      font-size: 26px;
+      font-weight: 400;
+      line-height: 1;
+    }
+
+    .about-year-badge .year-label {
+      font-family: var(--font-body);
+      font-size: 7px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-top: 4px;
+      text-align: center;
+    }
+
+    .about-text .section-label { margin-bottom: 20px; }
+
+    .about-heading {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 4vw, 52px);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+
+    .about-heading em { font-style: italic; color: var(--gold-light); }
+
+    .about-body {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.9;
+      margin-bottom: 40px;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(196, 149, 106, 0.15);
+    }
+
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 40px;
+      font-weight: 300;
+      color: var(--gold);
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* ========================================
+       SERVICES SECTION
+    ======================================== */
+    #services {
+      background: var(--black);
+      padding: 120px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 72px;
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: clamp(40px, 5vw, 64px);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--white);
+      margin-top: 16px;
+    }
+
+    .section-heading em { font-style: italic; color: var(--gold-light); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(196, 149, 106, 0.1);
+    }
+
+    .service-card {
+      background: var(--dark);
+      padding: 52px 44px;
+      position: relative;
+      overflow: hidden;
+      transition: background var(--transition);
+      cursor: default;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+
+    .service-card:hover { background: var(--dark2); }
+    .service-card:hover::before { transform: scaleX(1); }
+
+    .service-number {
+      font-family: var(--font-display);
+      font-size: 56px;
+      font-weight: 300;
+      color: rgba(196, 149, 106, 0.08);
+      line-height: 1;
+      margin-bottom: 24px;
+      transition: color var(--transition);
+    }
+
+    .service-card:hover .service-number { color: rgba(196, 149, 106, 0.14); }
+
+    .service-icon {
+      width: 44px;
+      height: 44px;
+      margin-bottom: 24px;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .service-name {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--white);
+      margin-bottom: 14px;
+      letter-spacing: 0.02em;
+    }
+
+    .service-desc {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+
+    .service-price {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--gold);
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .service-price .from {
+      font-family: var(--font-body);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ========================================
+       GALLERY SECTION
+    ======================================== */
+    #gallery {
+      background: var(--dark);
+      padding: 120px 0;
+    }
+
+    .gallery-intro {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 56px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: auto;
+      gap: 12px;
+    }
+
+    .gallery-item {
+      background: var(--dark3);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .gallery-item:nth-child(1) { grid-column: span 7; grid-row: span 2; height: 480px; }
+    .gallery-item:nth-child(2) { grid-column: span 5; height: 232px; }
+    .gallery-item:nth-child(3) { grid-column: span 5; height: 232px; }
+    .gallery-item:nth-child(4) { grid-column: span 4; height: 300px; }
+    .gallery-item:nth-child(5) { grid-column: span 4; height: 300px; }
+    .gallery-item:nth-child(6) { grid-column: span 4; height: 300px; }
+
+    .gallery-item-inner {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .gallery-item:hover .gallery-item-inner { transform: scale(1.04); }
+
+    .gallery-item-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(12,10,9,0.7), transparent);
+      opacity: 0;
+      transition: opacity var(--transition);
+      display: flex;
+      align-items: flex-end;
+      padding: 24px;
+    }
+
+    .gallery-item:hover .gallery-item-overlay { opacity: 1; }
+
+    .gallery-item-label {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 300;
+      color: var(--white);
+      font-style: italic;
+    }
+
+    /* Warm brownish/rosy placeholder tones */
+    .gallery-item:nth-child(1) .gallery-item-inner { background: linear-gradient(145deg, #261710, #3a2215); }
+    .gallery-item:nth-child(2) .gallery-item-inner { background: linear-gradient(145deg, #1e1410, #2c1c13); }
+    .gallery-item:nth-child(3) .gallery-item-inner { background: linear-gradient(145deg, #241512, #321c17); }
+    .gallery-item:nth-child(4) .gallery-item-inner { background: linear-gradient(145deg, #1a100e, #2a1815); }
+    .gallery-item:nth-child(5) .gallery-item-inner { background: linear-gradient(145deg, #201410, #2e1c16); }
+    .gallery-item:nth-child(6) .gallery-item-inner { background: linear-gradient(145deg, #281812, #361e14); }
+
+    /* ========================================
+       TESTIMONIALS
+    ======================================== */
+    #testimonials {
+      background: var(--black);
+      padding: 120px 0;
+    }
+
+    .testimonials-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .testimonials-track {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .testimonial-slide {
+      display: none;
+      text-align: center;
+    }
+
+    .testimonial-slide.active { display: block; }
+
+    .testimonial-quote {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 3vw, 34px);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.5;
+      color: var(--white);
+      margin-bottom: 40px;
+    }
+
+    .testimonial-author {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .testimonial-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--dark2);
+      border: 1px solid rgba(196, 149, 106, 0.3);
+      margin: 0 auto 16px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 20px;
+      color: var(--gold);
+    }
+
+    .testimonial-name {
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .testimonial-role {
+      font-size: 11px;
+      font-weight: 300;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+
+    .testimonial-stars {
+      display: flex;
+      gap: 4px;
+      justify-content: center;
+      margin-bottom: 32px;
+    }
+
+    .star {
+      width: 14px;
+      height: 14px;
+      color: var(--gold);
+    }
+
+    .testimonial-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 56px;
+    }
+
+    .testimonial-btn {
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(196, 149, 106, 0.3);
+      background: transparent;
+      color: var(--gold);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--transition), border-color var(--transition);
+    }
+
+    .testimonial-btn:hover {
+      background: var(--gold);
+      color: var(--black);
+      border-color: var(--gold);
+    }
+
+    .testimonial-dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(196, 149, 106, 0.25);
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition);
+    }
+
+    .dot.active {
+      background: var(--gold);
+      transform: scale(1.3);
+    }
+
+    /* ========================================
+       BOOKING / CTA SECTION
+    ======================================== */
+    #booking {
+      background: var(--dark);
+      padding: 120px 0;
+    }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .booking-text .section-label { margin-bottom: 20px; }
+
+    .booking-heading {
+      font-family: var(--font-display);
+      font-size: clamp(40px, 5vw, 60px);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+
+    .booking-heading em { font-style: italic; color: var(--gold-light); }
+
+    .booking-body {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.9;
+      margin-bottom: 40px;
+    }
+
+    .booking-contact-items {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 44px;
+      padding-top: 44px;
+      border-top: 1px solid rgba(196, 149, 106, 0.15);
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--muted);
+    }
+
+    .contact-item-icon {
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(196, 149, 106, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* Booking form */
+    .booking-form {
+      background: var(--dark2);
+      border: 1px solid rgba(196, 149, 106, 0.1);
+      padding: 52px 44px;
+    }
+
+    .form-title {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 300;
+      color: var(--white);
+      margin-bottom: 36px;
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(196, 149, 106, 0.12);
+      color: var(--light);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 300;
+      padding: 14px 18px;
+      transition: border-color var(--transition);
+      outline: none;
+      border-radius: 0;
+      -webkit-appearance: none;
+    }
+
+    .form-select { cursor: pointer; }
+    .form-textarea { resize: vertical; min-height: 100px; }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+      color: rgba(138, 126, 118, 0.5);
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .form-submit {
+      width: 100%;
+      margin-top: 8px;
+      justify-content: center;
+    }
+
+    /* ========================================
+       FOOTER
+    ======================================== */
+    #footer {
+      background: var(--black);
+      border-top: 1px solid rgba(196, 149, 106, 0.1);
+      padding: 80px 0 40px;
+    }
+
+    .footer-main {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 60px;
+    }
+
+    .footer-brand-name {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+
+    .footer-brand-name span { color: var(--gold); }
+
+    .footer-tagline {
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 28px;
+      max-width: 260px;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 12px;
+    }
+
+    .footer-social a {
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(196, 149, 106, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 12px;
+      transition: border-color var(--transition), color var(--transition), background var(--transition);
+    }
+
+    .footer-social a:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .footer-col-title {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--muted);
+      transition: color var(--transition);
+      letter-spacing: 0.05em;
+    }
+
+    .footer-links a:hover { color: var(--gold); }
+
+    .footer-hours-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--muted);
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(196, 149, 106, 0.06);
+    }
+
+    .footer-hours-row span:first-child { color: rgba(245, 239, 232, 0.6); }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 40px;
+      border-top: 1px solid rgba(196, 149, 106, 0.08);
+    }
+
+    .footer-copy {
+      font-size: 11px;
+      font-weight: 300;
+      color: rgba(138, 126, 118, 0.5);
+      letter-spacing: 0.05em;
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-bottom-links a {
+      font-size: 11px;
+      font-weight: 300;
+      color: rgba(138, 126, 118, 0.5);
+      letter-spacing: 0.05em;
+      transition: color var(--transition);
+    }
+
+    .footer-bottom-links a:hover { color: var(--gold); }
+
+    /* WhatsApp float button */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      z-index: 99;
+      width: 56px;
+      height: 56px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37, 211, 102, 0.35);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 28px rgba(37, 211, 102, 0.5);
+    }
+
+    .whatsapp-float svg {
+      width: 28px;
+      height: 28px;
+      fill: white;
+    }
+
+    /* ========================================
+       LANGUAGE TOGGLE
+    ======================================== */
+    .lang-toggle {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: none;
+      border: 1px solid rgba(196, 149, 106, 0.28);
+      padding: 7px 13px;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      transition: border-color var(--transition);
+      margin-left: 8px;
+    }
+
+    .lang-toggle:hover { border-color: var(--gold); }
+
+    .lt-en, .lt-es {
+      transition: color var(--transition);
+    }
+
+    .lt-sep {
+      color: rgba(196, 149, 106, 0.3);
+      font-size: 8px;
+    }
+
+    .lang-toggle[data-lang="en"] .lt-en { color: var(--gold); }
+    .lang-toggle[data-lang="en"] .lt-es { color: var(--muted); }
+    .lang-toggle[data-lang="es"] .lt-es { color: var(--gold); }
+    .lang-toggle[data-lang="es"] .lt-en { color: var(--muted); }
+
+    /* Mobile lang toggle */
+    .mobile-lang-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      color: var(--muted);
+      cursor: pointer;
+      background: none;
+      border: 1px solid rgba(196, 149, 106, 0.2);
+      padding: 10px 20px;
+      transition: border-color 0.3s;
+    }
+
+    .mobile-lang-toggle:hover { border-color: var(--gold); }
+    .mobile-lang-toggle .mlt-active { color: var(--gold); }
+
+    /* ========================================
+       RESPONSIVE
+    ======================================== */
+    @media (max-width: 1024px) {
+      .container { padding: 0 32px; }
+      #navbar { padding: 24px 32px; }
+      #navbar.scrolled { padding: 16px 32px; }
+      .about-grid,
+      .booking-grid { grid-template-columns: 1fr; gap: 56px; }
+      .about-visual { height: 400px; order: -1; }
+      .footer-main { grid-template-columns: 1fr 1fr; gap: 40px; }
+    }
+
+    @media (max-width: 768px) {
+      .container { padding: 0 24px; }
+      #navbar { padding: 20px 24px; }
+      #navbar.scrolled { padding: 14px 24px; }
+      .nav-links, .nav-book { display: none; }
+      .nav-hamburger { display: flex; }
+      .hero-line { display: none; }
+      .scroll-indicator { display: none; }
+      .services-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-item:nth-child(1) { grid-column: span 2; height: 300px; }
+      .gallery-item:nth-child(2),
+      .gallery-item:nth-child(3) { grid-column: span 1; height: 200px; }
+      .gallery-item:nth-child(4),
+      .gallery-item:nth-child(5),
+      .gallery-item:nth-child(6) { grid-column: span 2; height: 220px; }
+      .about-stats { grid-template-columns: repeat(3, 1fr); }
+      .footer-main { grid-template-columns: 1fr; gap: 36px; }
+      .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+      .form-row { grid-template-columns: 1fr; }
+      .booking-form { padding: 36px 28px; }
+      #about, #services, #gallery, #testimonials, #booking { padding: 80px 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">Lash <span>Lounge</span></a>
+
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#booking">Book Now</a></li>
+    </ul>
+
+    <a href="https://wa.me/50686877882" target="_blank" class="nav-book" data-en="Book Now" data-es="Reservar">Book Now</a>
+
+    <button class="lang-toggle" id="langToggle" data-lang="en" onclick="toggleLang()">
+      <span class="lt-en">EN</span>
+      <span class="lt-sep">·</span>
+      <span class="lt-es">ES</span>
+    </button>
+
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#services" class="mobile-link" data-en="Services" data-es="Servicios">Services</a>
+    <a href="#about" class="mobile-link" data-en="About" data-es="Nosotros">About</a>
+    <a href="#gallery" class="mobile-link" data-en="Gallery" data-es="Galería">Gallery</a>
+    <a href="#testimonials" class="mobile-link" data-en="Reviews" data-es="Reseñas">Reviews</a>
+    <a href="#booking" class="mobile-link" data-en="Book Now" data-es="Reservar">Book Now</a>
+    <button class="mobile-lang-toggle" onclick="toggleLang()">
+      <span id="mobileLangLabel"><span class="mlt-active">EN</span> · ES</span>
+    </button>
+  </div>
+
+  <!-- ==================== HERO ==================== -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-line"></div>
+
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-tagline fade-in" data-en="Jacó's Premier Lash Studio · Est. in Costa Rica" data-es="Primer Estudio de Pestañas de Jacó · Est. en Costa Rica">
+          Jacó's Premier Lash Studio · Est. in Costa Rica
+        </div>
+
+        <h1 class="hero-title fade-in delay-1" data-en="Wake Up<br><em>Already</em><br>Beautiful." data-es="Despierta<br><em>Ya</em><br>Hermosa.">
+          Wake Up<br>
+          <em>Already</em><br>
+          Beautiful.
+        </h1>
+
+        <p class="hero-desc fade-in delay-2" data-en="Handcrafted lash extensions by Zacharias — the first dedicated lash lounge in Jacó. Beach-proof, surf-ready, and made to last. Speak English or Spanish, we've got you." data-es="Extensiones de pestañas artesanales por Zacharias — el primer salón especializado en pestañas en Jacó. A prueba de playa, surf y humedad costarricense. Hablamos inglés y español.">
+          Handcrafted lash extensions by Zacharias — the first dedicated lash lounge in Jacó. Beach-proof, surf-ready, and made to last. Speak English or Spanish, we've got you.
+        </p>
+
+        <div class="hero-ctas fade-in delay-3">
+          <a href="https://wa.me/50686877882" target="_blank" class="btn btn-solid" data-en="Book on WhatsApp" data-es="Reservar por WhatsApp"><span>Book on WhatsApp</span></a>
+          <a href="#services" class="btn" data-en="View Services" data-es="Ver Servicios"><span>View Services</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-indicator" data-en="scroll to explore" data-es="desliza para explorar">scroll to explore</div>
+  </section>
+
+  <!-- ==================== ABOUT ==================== -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+
+        <div class="about-visual reveal">
+          <div class="about-img-main"></div>
+          <div class="about-img-accent"></div>
+          <div class="about-year-badge">
+            <span class="year-number">★4.9</span>
+            <span class="year-label">Google Reviews</span>
+          </div>
+        </div>
+
+        <div class="about-text reveal">
+          <span class="section-label" data-en="About the Studio" data-es="Sobre el Estudio">About the Studio</span>
+          <h2 class="about-heading" data-en="Jacó's <em>only</em> dedicated<br>lash studio" data-es="El único estudio de pestañas<br>dedicado en <em>Jacó</em>">
+            Jacó's <em>only</em> dedicated<br>lash studio
+          </h2>
+          <div class="divider"></div>
+          <p class="about-body" data-en="Lash Lounge is Jacó's first and only salon fully specializing in premium eyelash extensions. Founded by Zacharias — known to clients as Zac — the studio has built a reputation for meticulous artistry, a warm welcoming space, and lashes that hold up through salt water, surf, and Costa Rican humidity." data-es="Lash Lounge es el primer y único salón de Jacó especializado en extensiones de pestañas premium. Fundado por Zacharias — conocido como Zac — el estudio se ha ganado una reputación por artesanía meticulosa, un espacio cálido y acogedor, y pestañas que aguantan el agua salada, el surf y la humedad costarricense.">
+            Lash Lounge is Jacó's first and only salon fully specializing in premium eyelash extensions. Founded by Zacharias — known to clients as Zac — the studio has built a reputation for meticulous artistry, a warm welcoming space, and lashes that hold up through salt water, surf, and Costa Rican humidity.
+          </p>
+          <p class="about-body" data-en="Whether it's your first set or your tenth refill, you'll leave looking and feeling extraordinary. Bilingual service in English and Spanish — because everyone deserves beautiful lashes." data-es="Ya sea tu primer juego o tu décimo relleno, saldrás luciendo y sintiéndote extraordinaria. Servicio bilingüe en inglés y español — porque todos merecen pestañas hermosas.">
+            Whether it's your first set or your tenth refill, you'll leave looking and feeling extraordinary. Bilingual service in English and Spanish — because everyone deserves beautiful lashes.
+          </p>
+          <a href="#services" class="btn" data-en="Explore Services" data-es="Ver Servicios"><span>Explore Services</span></a>
+
+          <div class="about-stats">
+            <div>
+              <span class="stat-number">4.9★</span>
+              <span class="stat-label" data-en="Google Rating" data-es="Calificación Google">Google Rating</span>
+            </div>
+            <div>
+              <span class="stat-number">47+</span>
+              <span class="stat-label" data-en="Happy Clients" data-es="Clientes Felices">Happy Clients</span>
+            </div>
+            <div>
+              <span class="stat-number">#1</span>
+              <span class="stat-label" data-en="In Jacó" data-es="En Jacó">In Jacó</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SERVICES ==================== -->
+  <section id="services">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label" data-en="What We Offer" data-es="Lo Que Ofrecemos">What We Offer</span>
+        <h2 class="section-heading" data-en="Lash <em>artistry</em>, perfected" data-es="<em>Artesanía</em> de pestañas, perfeccionada">Lash <em>artistry</em>, perfected</h2>
+        <div class="divider divider-center"></div>
+      </div>
+
+      <div class="services-grid">
+
+        <!-- 01 Classic Extensions -->
+        <div class="service-card reveal">
+          <div class="service-number">01</div>
+          <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <h3 class="service-name" data-en="Classic Extensions" data-es="Extensiones Clásicas">Classic Extensions</h3>
+          <p class="service-desc" data-en="A natural, lightweight look — one extension per natural lash. Perfect for first-timers or those who love a subtle, everyday elegance." data-es="Una apariencia natural y ligera — una extensión por pestaña natural. Perfecta para principiantes o quienes prefieren una elegancia sutil y cotidiana.">A natural, lightweight look — one extension per natural lash. Perfect for first-timers or those who love a subtle, everyday elegance.</p>
+          <div class="service-price"><span class="from" data-en="From" data-es="Desde">From</span> ₡35,000</div>
+        </div>
+
+        <!-- 02 Volume Lashes -->
+        <div class="service-card reveal">
+          <div class="service-number">02</div>
+          <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <h3 class="service-name" data-en="Volume Lashes" data-es="Pestañas con Volumen">Volume Lashes</h3>
+          <p class="service-desc" data-en="Multiple ultra-fine extensions per natural lash for dramatic, full, fluffy results. Ideal for those who want bold, high-impact eyes." data-es="Múltiples extensiones ultrafinas por pestaña natural para resultados dramáticos, llenos y esponjosos. Ideal para quienes buscan ojos de alto impacto.">Multiple ultra-fine extensions per natural lash for dramatic, full, fluffy results. Ideal for those who want bold, high-impact eyes.</p>
+          <div class="service-price"><span class="from" data-en="From" data-es="Desde">From</span> ₡55,000</div>
+        </div>
+
+        <!-- 03 Lash Fills -->
+        <div class="service-card reveal">
+          <div class="service-number">03</div>
+          <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M23 4v6h-6"/>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+          </svg>
+          <h3 class="service-name" data-en="Lash Fills" data-es="Relleno de Pestañas">Lash Fills</h3>
+          <p class="service-desc" data-en="Keep your set looking fresh with a refill. Recommended every 2–3 weeks to maintain fullness and shape." data-es="Mantén tu juego luciendo impecable con un relleno. Recomendado cada 2–3 semanas para mantener la plenitud y la forma.">Keep your set looking fresh with a refill. Recommended every 2–3 weeks to maintain fullness and shape.</p>
+          <div class="service-price"><span class="from" data-en="From" data-es="Desde">From</span> ₡25,000</div>
+        </div>
+
+        <!-- 04 Lash Lift -->
+        <div class="service-card reveal">
+          <div class="service-number">04</div>
+          <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="5"/>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+          <h3 class="service-name" data-en="Lash Lift" data-es="Lifting de Pestañas">Lash Lift</h3>
+          <p class="service-desc" data-en="No extensions needed — we curl and lift your natural lashes for an effortless wide-eyed look that lasts 6–8 weeks." data-es="Sin extensiones — curvamos y levantamos tus pestañas naturales para una mirada amplia y sin esfuerzo que dura 6–8 semanas.">No extensions needed — we curl and lift your natural lashes for an effortless wide-eyed look that lasts 6–8 weeks.</p>
+          <div class="service-price"><span class="from" data-en="From" data-es="Desde">From</span> ₡30,000</div>
+        </div>
+
+        <!-- 05 Bridal Lashes -->
+        <div class="service-card reveal">
+          <div class="service-number">05</div>
+          <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <h3 class="service-name" data-en="Bridal Lashes" data-es="Pestañas de Novia">Bridal Lashes</h3>
+          <p class="service-desc" data-en="Look flawless on your most important day. Zac specializes in wedding lash sets designed to photograph beautifully and last through tears of joy." data-es="Luce impecable en tu día más importante. Zac se especializa en juegos nupciales diseñados para fotografiarse hermoso y durar hasta entre lágrimas de alegría.">Look flawless on your most important day. Zac specializes in wedding lash sets designed to photograph beautifully and last through tears of joy.</p>
+          <div class="service-price"><span class="from" style="margin-right:4px;"></span><span data-en="By Consultation" data-es="Por Consulta">By Consultation</span></div>
+        </div>
+
+        <!-- 06 Lash Removal -->
+        <div class="service-card reveal">
+          <div class="service-number">06</div>
+          <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="6" cy="6" r="3"/>
+            <circle cx="6" cy="18" r="3"/>
+            <line x1="20" y1="4" x2="8.12" y2="15.88"/>
+            <line x1="14.47" y1="14.48" x2="20" y2="20"/>
+            <line x1="8.12" y1="8.12" x2="12" y2="12"/>
+          </svg>
+          <h3 class="service-name" data-en="Lash Removal" data-es="Remoción de Pestañas">Lash Removal</h3>
+          <p class="service-desc" data-en="Safe, professional removal of your lash set with no damage to your natural lashes." data-es="Remoción profesional y segura de tu juego de pestañas sin ningún daño a tus pestañas naturales.">Safe, professional removal of your lash set with no damage to your natural lashes.</p>
+          <div class="service-price"><span class="from" data-en="From" data-es="Desde">From</span> ₡10,000</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== GALLERY ==================== -->
+  <section id="gallery">
+    <div class="container">
+      <div class="gallery-intro reveal">
+        <div>
+          <span class="section-label" data-en="Our Work" data-es="Nuestro Trabajo">Our Work</span>
+          <h2 class="section-heading" style="margin-top:12px;" data-en="Every set is a <em>masterpiece</em>" data-es="Cada juego es una <em>obra maestra</em>">Every set is a <em>masterpiece</em></h2>
+        </div>
+        <a href="https://www.facebook.com/TheLashLoungeJaco" target="_blank" class="btn" data-en="Follow on Facebook" data-es="Síguenos en Facebook"><span>Follow on Facebook</span></a>
+      </div>
+
+      <div class="gallery-grid reveal">
+        <div class="gallery-item">
+          <div class="gallery-item-inner"></div>
+          <div class="gallery-item-overlay">
+            <span class="gallery-item-label">Classic Set</span>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-item-inner"></div>
+          <div class="gallery-item-overlay">
+            <span class="gallery-item-label">Volume Lashes</span>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-item-inner"></div>
+          <div class="gallery-item-overlay">
+            <span class="gallery-item-label">Bridal Look</span>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-item-inner"></div>
+          <div class="gallery-item-overlay">
+            <span class="gallery-item-label">Natural Fill</span>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-item-inner"></div>
+          <div class="gallery-item-overlay">
+            <span class="gallery-item-label">Lash Lift</span>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-item-inner"></div>
+          <div class="gallery-item-overlay">
+            <span class="gallery-item-label">Mega Volume</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TESTIMONIALS ==================== -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label" data-en="Client Love" data-es="Amor de Clientes">Client Love</span>
+        <h2 class="section-heading" data-en="What <em>Jacó</em> is saying" data-es="Lo que dice <em>Jacó</em>">What <em>Jacó</em> is saying</h2>
+        <div class="divider divider-center"></div>
+      </div>
+
+      <div class="testimonials-inner">
+        <div class="testimonials-track reveal" id="testimonialsTrack">
+
+          <!-- Slide 1 -->
+          <div class="testimonial-slide active">
+            <div class="testimonial-stars">
+              <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <blockquote class="testimonial-quote">
+              "The best!! Zac is an awesome guy and the lashes did not disappoint — they lasted forever even though I surfed every day. I highly recommend this salon to everybody, I wouldn't go anywhere else!"
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">S</div>
+              <span class="testimonial-name" data-en="Surf Client" data-es="Cliente Surfista">Surf Client</span>
+              <span class="testimonial-role">Jacó Beach</span>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="testimonial-slide">
+            <div class="testimonial-stars">
+              <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <blockquote class="testimonial-quote">
+              "Best natural-looking lashes around!! Definitely get your lashes done here — you will not be disappointed!! Bilingual too!"
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">H</div>
+              <span class="testimonial-name">Happy Client</span>
+              <span class="testimonial-role">Costa Rica</span>
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="testimonial-slide">
+            <div class="testimonial-stars">
+              <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <blockquote class="testimonial-quote">
+              "I LOVE this place. I got my first set here and I couldn't recommend it more. He made sure I was comfortable the whole time. Extremely kind, wonderful service, very good prices."
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">R</div>
+              <span class="testimonial-name">Regular Client</span>
+              <span class="testimonial-role">Jacó</span>
+            </div>
+          </div>
+
+          <!-- Slide 4 -->
+          <div class="testimonial-slide">
+            <div class="testimonial-stars">
+              <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <blockquote class="testimonial-quote">
+              "Zacharias did such an amazing job! He was extremely meticulous and really easy to talk to. I'm so grateful my first lash experience was with him. They lasted through all the humidity and surfing!"
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">Z</div>
+              <span class="testimonial-name">First-Time Client</span>
+              <span class="testimonial-role">Jacó</span>
+            </div>
+          </div>
+
+          <!-- Slide 5 -->
+          <div class="testimonial-slide">
+            <div class="testimonial-stars">
+              <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <blockquote class="testimonial-quote">
+              "Lash Lounge is spectacular — clean and very accommodating. I had my lashes done for my wedding here and they were absolutely perfect. This is the place to go for lashes!"
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">B</div>
+              <span class="testimonial-name">Bride</span>
+              <span class="testimonial-role">Costa Rica</span>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="testimonial-controls">
+          <button class="testimonial-btn" id="prevBtn" aria-label="Previous">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <div class="testimonial-dots" id="testimonialDots">
+            <span class="dot active" data-index="0"></span>
+            <span class="dot" data-index="1"></span>
+            <span class="dot" data-index="2"></span>
+            <span class="dot" data-index="3"></span>
+            <span class="dot" data-index="4"></span>
+          </div>
+          <button class="testimonial-btn" id="nextBtn" aria-label="Next">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BOOKING / CONTACT ==================== -->
+  <section id="booking">
+    <div class="container">
+      <div class="booking-grid">
+
+        <div class="booking-text reveal">
+          <span class="section-label" data-en="Reserve Your Session" data-es="Reserve Su Sesión">Reserve Your Session</span>
+          <h2 class="booking-heading" data-en="Ready for<br><em>beautiful</em> lashes?" data-es="¿Lista para pestañas<br><em>hermosas</em>?">
+            Ready for<br>
+            <em>beautiful</em> lashes?
+          </h2>
+          <div class="divider"></div>
+          <p class="booking-body" data-en="Booking is quick and easy — just send us a WhatsApp message and Zac will confirm your appointment. Located in the heart of Jacó, walk-ins are welcome based on availability." data-es="Reservar es rápido y fácil — solo envíanos un mensaje de WhatsApp y Zac confirmará tu cita. Ubicados en el corazón de Jacó, también aceptamos clientes sin cita previa según disponibilidad.">
+            Booking is quick and easy — just send us a WhatsApp message and Zac will confirm your appointment. Located in the heart of Jacó, walk-ins are welcome based on availability.
+          </p>
+          <a href="https://wa.me/50686877882" target="_blank" class="btn btn-solid" data-en="Chat on WhatsApp" data-es="Chatear en WhatsApp"><span>Chat on WhatsApp</span></a>
+
+          <div class="booking-contact-items">
+            <div class="contact-item">
+              <div class="contact-item-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l.8-.8a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <span>+506 8687 7882</span>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <span>Jacó, Puntarenas, Costa Rica</span>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <span>Mon–Wed &amp; Fri–Sat 9AM–7PM · Thu 12PM–7PM · Sun Closed</span>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </div>
+              <span>English &amp; Spanish</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="booking-form reveal">
+          <div class="form-title" data-en="Request an Appointment" data-es="Solicitar una Cita">Request an Appointment</div>
+
+          <form id="bookingForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" data-en="Your Name" data-es="Su Nombre">Your Name</label>
+                <input type="text" class="form-input" placeholder="Your name" data-placeholder-en="Your name" data-placeholder-es="Su nombre" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" data-en="Phone / WhatsApp" data-es="Teléfono / WhatsApp">Phone / WhatsApp</label>
+                <input type="tel" class="form-input" placeholder="+506 8000 0000" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" data-en="Service" data-es="Servicio">Service</label>
+              <select class="form-select form-input">
+                <option value="" disabled selected data-en="Select a service" data-es="Selecciona un servicio">Select a service</option>
+                <option data-en="Classic Lash Extensions" data-es="Extensiones Clásicas">Classic Lash Extensions</option>
+                <option data-en="Volume Lashes" data-es="Pestañas con Volumen">Volume Lashes</option>
+                <option data-en="Lash Fill / Refill" data-es="Relleno de Pestañas">Lash Fill / Refill</option>
+                <option data-en="Lash Lift" data-es="Lifting de Pestañas">Lash Lift</option>
+                <option data-en="Bridal Lashes" data-es="Pestañas de Novia">Bridal Lashes</option>
+                <option data-en="Lash Removal" data-es="Remoción de Pestañas">Lash Removal</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" data-en="Preferred Date" data-es="Fecha Preferida">Preferred Date</label>
+                <input type="date" class="form-input" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" data-en="Preferred Time" data-es="Hora Preferida">Preferred Time</label>
+                <select class="form-select form-input">
+                  <option value="" disabled selected data-en="Select time" data-es="Selecciona hora">Select time</option>
+                  <option>9:00 AM</option>
+                  <option>10:00 AM</option>
+                  <option>11:00 AM</option>
+                  <option>12:00 PM</option>
+                  <option>1:00 PM</option>
+                  <option>2:00 PM</option>
+                  <option>3:00 PM</option>
+                  <option>4:00 PM</option>
+                  <option>5:00 PM</option>
+                  <option>6:00 PM</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" data-en="Additional Notes" data-es="Notas Adicionales">Additional Notes</label>
+              <textarea class="form-textarea" placeholder="Any special requests or details..." data-placeholder-en="Any special requests or details..." data-placeholder-es="Algún pedido especial o detalles..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-solid form-submit" data-en="Confirm Booking" data-es="Confirmar Reserva">
+              <span>Confirm Booking</span>
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-main">
+
+        <div>
+          <div class="footer-brand-name">LASH <span>LOUNGE</span></div>
+          <p class="footer-tagline" data-en="Jacó's first dedicated lash studio — where every set is crafted with precision and care." data-es="El primer estudio de pestañas de Jacó — donde cada juego se elabora con precisión y cariño.">Jacó's first dedicated lash studio — where every set is crafted with precision and care.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Instagram">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="https://www.facebook.com/TheLashLoungeJaco" target="_blank" aria-label="Facebook">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="https://wa.me/50686877882" target="_blank" aria-label="WhatsApp">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-col-title" data-en="Navigation" data-es="Navegación">Navigation</div>
+          <ul class="footer-links">
+            <li><a href="#about" data-en="About" data-es="Nosotros">About</a></li>
+            <li><a href="#services" data-en="Services" data-es="Servicios">Services</a></li>
+            <li><a href="#gallery" data-en="Gallery" data-es="Galería">Gallery</a></li>
+            <li><a href="#testimonials" data-en="Reviews" data-es="Reseñas">Reviews</a></li>
+            <li><a href="#booking" data-en="Book Now" data-es="Reservar">Book Now</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title" data-en="Services" data-es="Servicios">Services</div>
+          <ul class="footer-links">
+            <li><a href="#services" data-en="Classic Extensions" data-es="Extensiones Clásicas">Classic Extensions</a></li>
+            <li><a href="#services" data-en="Volume Lashes" data-es="Pestañas con Volumen">Volume Lashes</a></li>
+            <li><a href="#services" data-en="Lash Fills" data-es="Rellenos de Pestañas">Lash Fills</a></li>
+            <li><a href="#services" data-en="Lash Lift" data-es="Lifting de Pestañas">Lash Lift</a></li>
+            <li><a href="#services" data-en="Bridal Lashes" data-es="Pestañas de Novia">Bridal Lashes</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title" data-en="Opening Hours" data-es="Horario">Opening Hours</div>
+          <div class="footer-hours-row"><span data-en="Mon – Wed &amp; Fri – Sat" data-es="Lun – Mié &amp; Vie – Sáb">Mon – Wed &amp; Fri – Sat</span><span>9am – 7pm</span></div>
+          <div class="footer-hours-row"><span data-en="Thursday" data-es="Jueves">Thursday</span><span>12pm – 7pm</span></div>
+          <div class="footer-hours-row"><span data-en="Sunday" data-es="Domingo">Sunday</span><span data-en="Closed" data-es="Cerrado">Closed</span></div>
+          <div style="margin-top:20px;">
+            <a href="https://wa.me/50686877882" target="_blank" class="btn" style="font-size:9px; padding:12px 22px;" data-en="Book on WhatsApp" data-es="Reservar por WhatsApp">
+              <span>Book on WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2025 Lash Lounge Jacó. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Float Button -->
+  <a href="https://wa.me/50686877882" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+    </svg>
+  </a>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // ---- Navbar scroll effect ----
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // ---- Mobile menu ----
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileNav.classList.toggle('open');
+      document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileNav.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // ---- Scroll reveal ----
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          entry.target.style.transitionDelay = (i * 0.08) + 's';
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // ---- Testimonial slider ----
+    const slides = document.querySelectorAll('.testimonial-slide');
+    const dots = document.querySelectorAll('.dot');
+    let current = 0;
+
+    function goTo(index) {
+      slides[current].classList.remove('active');
+      dots[current].classList.remove('active');
+      current = (index + slides.length) % slides.length;
+      slides[current].classList.add('active');
+      dots[current].classList.add('active');
+    }
+
+    document.getElementById('prevBtn').addEventListener('click', () => goTo(current - 1));
+    document.getElementById('nextBtn').addEventListener('click', () => goTo(current + 1));
+    dots.forEach(dot => dot.addEventListener('click', () => goTo(+dot.dataset.index)));
+
+    // Auto-advance
+    setInterval(() => goTo(current + 1), 5000);
+
+    // ---- Language toggle ----
+    function toggleLang() {
+      const btn = document.getElementById('langToggle');
+      const currentLang = btn.getAttribute('data-lang');
+      const lang = currentLang === 'en' ? 'es' : 'en';
+      btn.setAttribute('data-lang', lang);
+
+      // Update mobile menu label
+      const mobileLabel = document.getElementById('mobileLangLabel');
+      if (lang === 'en') {
+        mobileLabel.innerHTML = '<span class="mlt-active">EN</span> · ES';
+      } else {
+        mobileLabel.innerHTML = 'EN · <span class="mlt-active">ES</span>';
+      }
+
+      // Translate all elements with data-en / data-es
+      document.querySelectorAll('[data-en]').forEach(el => {
+        const text = el.getAttribute('data-' + lang);
+        if (!text) return;
+
+        // Buttons with inner <span>: update the span, not the outer element
+        if (el.tagName === 'BUTTON' || el.tagName === 'A') {
+          const span = el.querySelector('span');
+          if (span) { span.innerHTML = text; return; }
+        }
+
+        // <option> elements: use textContent (no HTML needed)
+        if (el.tagName === 'OPTION') { el.textContent = text; return; }
+
+        // Everything else: innerHTML (handles <em>, <br> etc.)
+        el.innerHTML = text;
+      });
+
+      // Update placeholders on inputs and textareas
+      document.querySelectorAll('[data-placeholder-' + lang + ']').forEach(el => {
+        el.placeholder = el.getAttribute('data-placeholder-' + lang);
+      });
+    }
+
+    // Expose globally so onclick="" can call it
+    window.toggleLang = toggleLang;
+
+    // ---- Booking form → WhatsApp redirect ----
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name    = this.querySelector('input[type="text"]').value;
+      const phone   = this.querySelector('input[type="tel"]').value;
+      const service = this.querySelector('select').value;
+      const msg = encodeURIComponent(`Hello Lash Lounge! I'd like to book an appointment.\n\nName: ${name}\nPhone: ${phone}\nService: ${service}`);
+      window.open(`https://wa.me/50686877882?text=${msg}`, '_blank');
+    });
+  </script>
+
+</body>
+</html>
